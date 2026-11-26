@@ -41,13 +41,13 @@ export const useAuthStore = create(
         try {
           const user = await promptRepository.me()
           if (!user) {
-            localStorage.removeItem('promptora_token')
+            localStorage.removeItem('findmyprompt_token')
             set({ user: null, isDemo: false })
             return
           }
           set({ user, isDemo: false })
         } catch {
-          localStorage.removeItem('promptora_token')
+          localStorage.removeItem('findmyprompt_token')
           set({ user: null })
         }
       },
@@ -59,7 +59,7 @@ export const useAuthStore = create(
       isAdmin: () => get().user?.role === 'admin',
     }),
     {
-      name: 'promptora-auth',
+      name: 'findmyprompt-auth',
       partialize: (s) => ({ user: s.user, isDemo: s.isDemo }),
     },
   ),

@@ -1,16 +1,16 @@
-/** Central brand configuration — replace placeholders when launching. */
+/** Central brand configuration — FindMyPrompt / FindMyPrompt.in */
 export const brand = {
-  name: 'Promptora',
+  name: 'FindMyPrompt',
   tagline: 'Free AI Photo Prompts',
   description:
     'Browse AI photo prompts by category and collection — copy a look, paste into ChatGPT with your photo, and make it yours.',
-  domain: 'promptora.app',
-  supportEmail: 'hello@promptora.app',
-  logoText: 'Promptora',
+  domain: 'findmyprompt.in',
+  supportEmail: 'hello@findmyprompt.in',
+  logoText: 'FindMyPrompt',
   social: {
-    twitter: 'https://twitter.com/promptora',
-    instagram: 'https://instagram.com/promptora',
-    youtube: 'https://youtube.com/@promptora',
+    twitter: 'https://twitter.com/findmyprompt',
+    instagram: 'https://instagram.com/findmyprompt',
+    youtube: 'https://youtube.com/@findmyprompt',
   },
   demoMode: true,
 }

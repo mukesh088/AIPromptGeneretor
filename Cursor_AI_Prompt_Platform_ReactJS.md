@@ -20,7 +20,7 @@ The reference review found a dark purple interface, compact header, category tab
 
 Act as a senior React engineer, product designer, and full-stack developer. Build a polished, mobile-first AI prompt platform using React.js. Implement the application with working code, original content, a coherent design system, and meaningful interactions.
 
-Working brand: Promptora. Make the brand, logo, colors, domain, and social links centrally configurable. This is a placeholder name, not a statement of domain or trademark availability.
+Working brand: FindMyPrompt (findmyprompt.in). Make the brand, logo, colors, domain, and social links centrally configurable.
 
 ## 1. Product vision and reference fidelity
 

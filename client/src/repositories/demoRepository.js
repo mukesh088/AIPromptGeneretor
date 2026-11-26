@@ -2,7 +2,7 @@ import { prompts as seedPrompts } from '@/data/prompts'
 import { categories } from '@/data/categories'
 import { collections as seedCollections } from '@/data/collections'
 
-const STORAGE_KEY = 'promptora-demo-prompts-v2'
+const STORAGE_KEY = 'findmyprompt-demo-prompts-v2'
 
 function loadPrompts() {
   try {

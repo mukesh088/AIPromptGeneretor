@@ -17,5 +17,5 @@
   <path d="M352 390 h56 M400 338 v104" stroke="rgba(251,191,36,0.85)" stroke-width="8" stroke-linecap="round"/>
   <text x="400" y="560" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#fafaf9">AI photo placeholder</text>
   <text x="400" y="610" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#a8a29e">Replace in Admin → Upload image</text>
-  <text x="400" y="900" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#78716c">Promptora dummy preview</text>
+  <text x="400" y="900" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#78716c">FindMyPrompt dummy preview</text>
 </svg>

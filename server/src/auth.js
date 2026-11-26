@@ -6,7 +6,7 @@ const SESSION_SECRET =
   process.env.SESSION_SECRET ||
   process.env.JWT_SECRET ||
   process.env.ADMIN_PASSWORD ||
-  'promptora-dev-session-secret'
+  'findmyprompt-dev-session-secret'
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
 /** In-memory cache for fast lookup; signed tokens still validate after restart. */
@@ -44,7 +44,7 @@ function verifySignedToken(token) {
 function getSessionUserId(req) {
   const header = req.headers.authorization
   const bearer = header?.startsWith('Bearer ') ? header.slice(7).trim() : null
-  const cookieToken = req.cookies?.promptora_session
+  const cookieToken = req.cookies?.findmyprompt_session
   const token = bearer || cookieToken
   if (!token) return null
 
@@ -62,7 +62,7 @@ function getSessionUserId(req) {
 function destroySession(req) {
   const header = req.headers.authorization
   const bearer = header?.startsWith('Bearer ') ? header.slice(7).trim() : null
-  const cookieToken = req.cookies?.promptora_session
+  const cookieToken = req.cookies?.findmyprompt_session
   if (bearer) sessions.delete(bearer)
   if (cookieToken) sessions.delete(cookieToken)
 }

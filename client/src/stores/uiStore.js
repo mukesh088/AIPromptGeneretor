@@ -22,7 +22,7 @@ export const useUiStore = create(
       clearToast: () => set({ toast: null }),
     }),
     {
-      name: 'promptora-ui',
+      name: 'findmyprompt-ui',
       partialize: (s) => ({
         recentSearches: s.recentSearches,
         galleryColumns: s.galleryColumns,

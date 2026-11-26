@@ -1,13 +1,13 @@
 {
-  "name": "promptora",
+  "name": "findmyprompt",
   "private": true,
   "version": "1.0.0",
-  "description": "Promptora — AI prompt gallery (Express + React) for Hostinger Node.js hosting",
+  "description": "FindMyPrompt (findmyprompt.in) — AI prompt gallery (Express + React) for Hostinger Node.js hosting",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "postinstall": "npm install --prefix server && npm install --prefix client && npm run prisma:generate --prefix server",
+    "postinstall": "npm install --prefix server && npm install --prefix client --include=dev && npm run prisma:generate --prefix server",
     "build": "npm run build --prefix client",
     "start": "node server/src/index.js",
     "dev": "npm run dev --prefix server",

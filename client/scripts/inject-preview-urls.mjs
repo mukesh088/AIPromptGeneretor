@@ -16,7 +16,7 @@ s = s.replace(re, (_m, gradient, alt, w, h) => {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '')
     .slice(0, 48)
-  return `preview: { kind: 'image', url: 'https://picsum.photos/seed/promptora-${seed}/${w}/${h}', gradient: '${gradient}', alt: "${alt}", width: ${w}, height: ${h}, format: 'illustrative', poster: null, duration: null, label: null }`
+  return `preview: { kind: 'image', url: 'https://picsum.photos/seed/findmyprompt-${seed}/${w}/${h}', gradient: '${gradient}', alt: "${alt}", width: ${w}, height: ${h}, format: 'illustrative', poster: null, duration: null, label: null }`
 })
 
 fs.writeFileSync(file, s)

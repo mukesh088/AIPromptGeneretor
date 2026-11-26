@@ -57,7 +57,7 @@ const RELIABLE = [
 function get(url) {
   return new Promise((resolve, reject) => {
     https
-      .get(url, { headers: { 'User-Agent': 'PromptoraPreviewSeeder/1.0', Accept: 'image/*' } }, (res) => {
+      .get(url, { headers: { 'User-Agent': 'FindMyPromptPreviewSeeder/1.0', Accept: 'image/*' } }, (res) => {
         if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
           return get(res.headers.location).then(resolve).catch(reject)
         }

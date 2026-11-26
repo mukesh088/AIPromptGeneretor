@@ -88,5 +88,5 @@ app.use((err, _req, res, _next) => {
 })
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Promptora on http://0.0.0.0:${PORT}${fs.existsSync(clientDist) ? ' (API + web)' : ' (API only)'}`)
+  console.log(`FindMyPrompt on http://0.0.0.0:${PORT}${fs.existsSync(clientDist) ? ' (API + web)' : ' (API only)'}`)
 })

@@ -12,6 +12,6 @@ export const useHistoryStore = create(
         }),
       clear: () => set({ jobs: [] }),
     }),
-    { name: 'promptora-history' },
+    { name: 'findmyprompt-history' },
   ),
 )

@@ -1,4 +1,4 @@
-# Promptora — project status
+# FindMyPrompt — project status
 
 Last updated: 31 October 2026
 

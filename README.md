@@ -1,6 +1,6 @@
-# Promptora
+# FindMyPrompt
 
-AI prompt discovery platform with React frontend + Express/SQLite admin API.
+AI prompt discovery platform for **[FindMyPrompt.in](https://findmyprompt.in)** — React frontend + Express/SQLite admin API.
 
 ## Hostinger (Node.js app)
 

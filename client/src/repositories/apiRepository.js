@@ -7,7 +7,7 @@ const BASE =
       : 'http://localhost:4000'
 
 function authHeaders() {
-  const token = localStorage.getItem('promptora_token')
+  const token = localStorage.getItem('findmyprompt_token')
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
@@ -143,7 +143,7 @@ export const apiRepository = {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     })
-    if (data.token) localStorage.setItem('promptora_token', data.token)
+    if (data.token) localStorage.setItem('findmyprompt_token', data.token)
     return data.user
   },
 
@@ -152,7 +152,7 @@ export const apiRepository = {
       method: 'POST',
       body: JSON.stringify({ email, password, displayName }),
     })
-    if (data.token) localStorage.setItem('promptora_token', data.token)
+    if (data.token) localStorage.setItem('findmyprompt_token', data.token)
     return data.user
   },
 
@@ -162,7 +162,7 @@ export const apiRepository = {
   },
 
   async logout() {
-    localStorage.removeItem('promptora_token')
+    localStorage.removeItem('findmyprompt_token')
     try {
       await request('/api/auth/logout', { method: 'POST', body: '{}' })
     } catch {

@@ -104,7 +104,7 @@ function fetchBuffer(url) {
       url,
       {
         headers: {
-          'User-Agent': 'PromptoraPreviewSeeder/1.0',
+          'User-Agent': 'FindMyPromptPreviewSeeder/1.0',
           Accept: 'image/*',
         },
       },

@@ -53,6 +53,6 @@ export const useBookmarkStore = create(
         set({ ids: merged })
       },
     }),
-    { name: 'promptora-bookmarks' },
+    { name: 'findmyprompt-bookmarks' },
   ),
 )

@@ -25,7 +25,7 @@ export const useThemeStore = create(
         applyTheme(get().mode)
       },
     }),
-    { name: 'promptora-theme' },
+    { name: 'findmyprompt-theme' },
   ),
 )
 

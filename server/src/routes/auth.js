@@ -27,7 +27,7 @@ router.post('/register', async (req, res, next) => {
       },
     })
     const token = signSession(user.id)
-    res.cookie('promptora_session', token, {
+    res.cookie('findmyprompt_session', token, {
       httpOnly: true,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
@@ -47,7 +47,7 @@ router.post('/login', async (req, res, next) => {
       return res.status(401).json({ error: 'Invalid credentials' })
     }
     const token = signSession(user.id)
-    res.cookie('promptora_session', token, {
+    res.cookie('findmyprompt_session', token, {
       httpOnly: true,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
@@ -61,7 +61,7 @@ router.post('/login', async (req, res, next) => {
 
 router.post('/logout', (req, res) => {
   destroySession(req)
-  res.clearCookie('promptora_session')
+  res.clearCookie('findmyprompt_session')
   res.json({ ok: true })
 })
 
