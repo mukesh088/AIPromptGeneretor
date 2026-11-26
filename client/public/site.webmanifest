@@ -1,0 +1,18 @@
+{
+  "name": "FindMyPrompt",
+  "short_name": "FindMyPrompt",
+  "description": "Free AI photo prompts for ChatGPT, Gemini, and more.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101018",
+  "theme_color": "#101018",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

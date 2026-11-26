@@ -12,8 +12,10 @@ import { useBookmarkStore } from '@/stores/bookmarkStore'
 import { useUiStore } from '@/stores/uiStore'
 import { useToast } from '@/components/ui/Toast'
 import { promptRepository } from '@/repositories'
-import { supportedTools } from '@/lib/brand'
+import { brand, supportedTools } from '@/lib/brand'
 import { cn } from '@/lib/cn'
+import { Seo } from '@/components/seo/Seo'
+import { promptJsonLd } from '@/lib/seo'
 
 export function PromptDetailPage() {
   const { slug } = useParams()
@@ -57,6 +59,7 @@ export function PromptDetailPage() {
   const category = categories.find((c) => c.id === prompt.categoryId)
   const steps = prompt.usageSteps?.[instructionLang] || prompt.usageSteps?.en || []
   const tips = prompt.tips?.[instructionLang] || prompt.tips?.en || []
+  const detailPath = `/prompt/${prompt.slug}`
 
   const onCopy = async () => {
     const missing = hasUnresolvedRequired(prompt.promptTemplate, values, prompt.variables)
@@ -91,6 +94,14 @@ export function PromptDetailPage() {
 
   return (
     <div className="md:grid md:grid-cols-2 md:gap-8 md:px-6 md:pt-6">
+      <Seo
+        title={prompt.title}
+        description={prompt.shortDescription || `${prompt.title} — free AI photo prompt on ${brand.name}`}
+        path={detailPath}
+        image={prompt.preview?.url}
+        type="article"
+        jsonLd={promptJsonLd(prompt, detailPath)}
+      />
       <div className="relative">
         <div className="sticky top-14 z-10 flex items-center gap-2 bg-[var(--bg)]/90 px-3 py-2 backdrop-blur md:static md:bg-transparent md:px-0">
           <Button variant="ghost" size="icon" aria-label="Back" onClick={() => navigate(-1)}>

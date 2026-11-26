@@ -3,11 +3,18 @@ import { useCategories, useCategory, usePromptList } from '@/hooks/usePrompts'
 import { useGalleryFilters } from '@/lib/filterParams'
 import { PromptGallery } from '@/components/gallery/PromptGallery'
 import { FilterControls, ActiveFilterChips } from '@/components/gallery/FilterBar'
+import { Seo } from '@/components/seo/Seo'
+import { brand } from '@/lib/brand'
 
 export function CategoriesPage() {
   const { data: categories = [], isLoading } = useCategories()
   return (
     <div className="px-3 py-4 sm:px-4 md:px-6">
+      <Seo
+        title="Prompt Categories"
+        description={`Browse AI photo prompts by category on ${brand.name}.`}
+        path="/categories"
+      />
       <h1 className="font-display text-2xl font-bold">Categories</h1>
       <p className="mt-1 text-sm text-[var(--muted)]">Browse by look, format, and workflow.</p>
       {isLoading ? (
@@ -40,6 +47,11 @@ export function CategoryFeedPage() {
 
   return (
     <div className="px-3 py-4 sm:px-4 md:px-6">
+      <Seo
+        title={category?.name || 'Category'}
+        description={category?.description || `AI prompts in this category on ${brand.name}.`}
+        path={`/category/${slug}`}
+      />
       <h1 className="font-display text-2xl font-bold">{category?.name || 'Category'}</h1>
       <p className="mt-1 text-sm text-[var(--muted)]">{category?.description}</p>
       <div className="my-4 space-y-2">

@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /saved
+Disallow: /history
+Disallow: /create
+Disallow: /submit
+
+Sitemap: https://findmyprompt.in/sitemap.xml

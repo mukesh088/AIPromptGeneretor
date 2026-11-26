@@ -63,6 +63,15 @@ const PrivacyPage = lazy(() =>
 const TermsPage = lazy(() =>
   import('@/features/static/StaticPages').then((m) => ({ default: m.TermsPage })),
 )
+const CookiesPage = lazy(() =>
+  import('@/features/static/StaticPages').then((m) => ({ default: m.CookiesPage })),
+)
+const DisclaimerPage = lazy(() =>
+  import('@/features/static/StaticPages').then((m) => ({ default: m.DisclaimerPage })),
+)
+const SitemapPage = lazy(() =>
+  import('@/features/static/StaticPages').then((m) => ({ default: m.SitemapPage })),
+)
 const SubmitPage = lazy(() =>
   import('@/features/static/StaticPages').then((m) => ({ default: m.SubmitPage })),
 )
@@ -98,6 +107,9 @@ export const router = createBrowserRouter([
       { path: 'contact', element: <L><ContactPage /></L> },
       { path: 'privacy', element: <L><PrivacyPage /></L> },
       { path: 'terms', element: <L><TermsPage /></L> },
+      { path: 'cookies', element: <L><CookiesPage /></L> },
+      { path: 'disclaimer', element: <L><DisclaimerPage /></L> },
+      { path: 'sitemap', element: <L><SitemapPage /></L> },
       /* kept for old links */
       { path: 'images', element: <ExplorePage contentType="image" /> },
       { path: 'videos', element: <ExplorePage contentType="video" /> },

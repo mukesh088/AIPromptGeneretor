@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { Input, Label } from '@/components/ui/Input'
 import { Badge } from '@/components/ui/Badge'
 import { useToast } from '@/components/ui/Toast'
+import { Seo } from '@/components/seo/Seo'
 
 const schema = z.object({
   email: z.string().email('Enter a valid email'),
@@ -47,6 +48,12 @@ function AuthForm({ mode }) {
 
   return (
     <div className="mx-auto max-w-md px-3 py-8 sm:px-4">
+      <Seo
+        title={mode === 'login' ? 'Sign in' : 'Create account'}
+        description="Sign in to FindMyPrompt to save prompts and manage your profile."
+        path={mode === 'login' ? '/login' : '/register'}
+        noindex
+      />
       <Badge tone="featured" className="mb-3 normal-case">
         Database auth
       </Badge>

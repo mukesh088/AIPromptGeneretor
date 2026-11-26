@@ -29,6 +29,80 @@ app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')))
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, mode: 'sqlite' }))
 
+app.get('/sitemap.xml', async (_req, res, next) => {
+  try {
+    const site = (process.env.PUBLIC_SITE_URL || 'https://findmyprompt.in').replace(/\/$/, '')
+    const [prompts, categories, collections] = await Promise.all([
+      prisma.prompt.findMany({
+        where: { status: 'published' },
+        select: { slug: true, updatedAt: true, publishedAt: true },
+        orderBy: { updatedAt: 'desc' },
+      }),
+      prisma.category.findMany({ select: { slug: true, updatedAt: true } }),
+      prisma.collection.findMany({ select: { slug: true, updatedAt: true } }),
+    ])
+
+    const staticPaths = [
+      '/',
+      '/templates',
+      '/categories',
+      '/collections',
+      '/about',
+      '/contact',
+      '/privacy',
+      '/terms',
+      '/cookies',
+      '/disclaimer',
+      '/sitemap',
+      '/trending',
+      '/search',
+    ]
+
+    const urls = [
+      ...staticPaths.map((p) => ({
+        loc: `${site}${p}`,
+        changefreq: 'daily',
+        priority: p === '/' ? '1.0' : '0.7',
+      })),
+      ...categories.map((c) => ({
+        loc: `${site}/category/${c.slug}`,
+        lastmod: c.updatedAt,
+        changefreq: 'weekly',
+        priority: '0.6',
+      })),
+      ...collections.map((c) => ({
+        loc: `${site}/collection/${c.slug}`,
+        lastmod: c.updatedAt,
+        changefreq: 'weekly',
+        priority: '0.6',
+      })),
+      ...prompts.map((p) => ({
+        loc: `${site}/prompt/${p.slug}`,
+        lastmod: p.updatedAt || p.publishedAt,
+        changefreq: 'weekly',
+        priority: '0.8',
+      })),
+    ]
+
+    const body = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...urls.map((u) => {
+        const last = u.lastmod ? `\n    <lastmod>${new Date(u.lastmod).toISOString()}</lastmod>` : ''
+        return `  <url>\n    <loc>${u.loc}</loc>${last}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+      }),
+      '</urlset>',
+    ].join('\n')
+
+    res
+      .type('application/xml')
+      .set('Cache-Control', isProd ? 'public, max-age=3600' : 'no-store')
+      .send(body)
+  } catch (e) {
+    next(e)
+  }
+})
+
 app.use('/api/auth', authRouter)
 app.use('/api/prompts', promptsRouter)
 app.use('/api/categories', categoriesRouter)
@@ -75,7 +149,14 @@ if (fs.existsSync(clientDist)) {
   app.use(express.static(clientDist, { index: false, maxAge: isProd ? '1h' : 0 }))
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next()
-    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next()
+    if (
+      req.path.startsWith('/api') ||
+      req.path.startsWith('/uploads') ||
+      req.path === '/sitemap.xml' ||
+      req.path === '/robots.txt'
+    ) {
+      return next()
+    }
     res.sendFile(path.join(clientDist, 'index.html'))
   })
 } else if (isProd) {
