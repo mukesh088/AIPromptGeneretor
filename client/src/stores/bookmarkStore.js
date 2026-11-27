@@ -52,6 +52,7 @@ export const useBookmarkStore = create(
         const merged = [...new Set([...get().ids, ...serverIds])]
         set({ ids: merged })
       },
+      clearAll: () => set({ ids: [], collections: [] }),
     }),
     { name: 'findmyprompt-bookmarks' },
   ),

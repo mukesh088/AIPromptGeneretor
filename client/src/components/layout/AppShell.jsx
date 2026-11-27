@@ -5,6 +5,7 @@ import { BottomNav } from './BottomNav'
 import { Footer } from './Footer'
 import { ToastHost } from '@/components/ui/Toast'
 import { CookieConsent } from '@/components/seo/CookieConsent'
+import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import { initAnalytics, trackPageView } from '@/lib/analytics'
 import { hasAnalyticsConsent } from '@/lib/consent'
 
@@ -31,6 +32,7 @@ export function AppShell() {
       </main>
       {!hideChrome && <Footer />}
       {!hideChrome && <BottomNav />}
+      {!hideChrome && <ScrollToTop />}
       {!hideChrome && <CookieConsent />}
       <ToastHost />
     </div>

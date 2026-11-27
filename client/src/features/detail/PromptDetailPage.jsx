@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Bookmark, Copy, Flag, Share2, Sparkles } from 'lucide-react'
+import { ArrowLeft, Bookmark, Copy, ExternalLink, Flag, Share2, Sparkles } from 'lucide-react'
 import { usePrompt, useRelated, useCategories } from '@/hooks/usePrompts'
 import { PreviewMedia } from '@/components/media/PreviewMedia'
 import { Button } from '@/components/ui/Button'
@@ -16,6 +16,7 @@ import { brand, supportedTools } from '@/lib/brand'
 import { cn } from '@/lib/cn'
 import { Seo } from '@/components/seo/Seo'
 import { promptJsonLd } from '@/lib/seo'
+import { trackEvent } from '@/lib/analytics'
 
 export function PromptDetailPage() {
   const { slug } = useParams()
@@ -43,6 +44,17 @@ export function PromptDetailPage() {
     [prompt, values],
   )
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault()
+        document.getElementById('fmp-copy-prompt')?.click()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   if (isLoading) {
     return <div className="animate-pulse p-4"><div className="aspect-[3/4] max-w-lg rounded-[var(--radius-card)] bg-[var(--surface-2)]" /></div>
   }
@@ -65,14 +77,29 @@ export function PromptDetailPage() {
     const missing = hasUnresolvedRequired(prompt.promptTemplate, values, prompt.variables)
     if (missing.length) {
       toast.error(`Fill required fields: ${missing.join(', ')}`)
-      return
+      return false
     }
     const result = await copyText(finalPrompt)
     if (result.ok) {
       promptRepository.recordEvent('copy', prompt.id)
+      trackEvent('copy_prompt', { prompt_slug: prompt.slug })
       const name = String(values.name || '').trim()
       toast.success(name ? `Copied with name “${name}”` : 'Final prompt copied')
-    } else toast.error(result.error || 'Copy failed')
+      return true
+    }
+    toast.error(result.error || 'Copy failed')
+    return false
+  }
+
+  const copyAndOpen = async (toolId) => {
+    const ok = await onCopy()
+    if (!ok) return
+    const tool = supportedTools.find((t) => t.id === toolId)
+    if (tool?.url) {
+      trackEvent('copy_and_open', { prompt_slug: prompt.slug, tool: toolId })
+      window.open(tool.url, '_blank', 'noopener,noreferrer')
+      toast.info(`Prompt copied — paste into ${tool.label}`)
+    }
   }
 
   const onShare = async () => {
@@ -173,10 +200,11 @@ export function PromptDetailPage() {
         <section>
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 className="font-display text-lg font-semibold">Final prompt</h2>
-            <Button size="sm" onClick={onCopy}>
+            <Button id="fmp-copy-prompt" size="sm" onClick={onCopy}>
               <Copy className="h-3.5 w-3.5" /> Copy it
             </Button>
           </div>
+          <p className="mb-2 text-[11px] text-[var(--muted)]">Tip: press Ctrl/⌘ + Enter to copy</p>
           {String(values.name || '').trim() && (
             <p className="mb-2 text-xs text-[var(--muted)]">
               Live preview — <span className="font-semibold text-[var(--fg)]">Priya</span> (and{' '}
@@ -251,7 +279,18 @@ export function PromptDetailPage() {
         </section>
 
         <section>
-          <h2 className="mb-2 font-display text-lg font-semibold">Open in tool</h2>
+          <h2 className="mb-2 font-display text-lg font-semibold">Copy & open</h2>
+          <div className="mb-2 flex flex-wrap gap-2">
+            {['chatgpt', 'gemini'].map((id) => {
+              const tool = supportedTools.find((t) => t.id === id)
+              return (
+                <Button key={id} variant="gradient" size="sm" onClick={() => copyAndOpen(id)}>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Copy & open {tool?.label || id}
+                </Button>
+              )
+            })}
+          </div>
           <div className="flex flex-wrap gap-2">
             {prompt.supportedTools.map((id) => {
               const tool = supportedTools.find((t) => t.id === id)
@@ -263,7 +302,7 @@ export function PromptDetailPage() {
             })}
           </div>
           <p className="mt-2 text-xs text-[var(--muted)]">
-            Opens the official site only — your prompt is not transferred automatically. Copy first.
+            Copy & open puts the prompt on your clipboard, then opens the tool so you can paste.
           </p>
         </section>
 

@@ -1,6 +1,6 @@
 # FindMyPrompt — project status
 
-Last updated: 31 October 2026
+Last updated: 27 November 2026
 
 ## Phase checklist
 
